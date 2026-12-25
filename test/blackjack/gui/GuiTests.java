@@ -166,12 +166,13 @@ public class GuiTests {
         getTable("playerTable").setRowSelectionInterval(0, 0);
         prompts.confirmAnswer = false;
         click("deletePlayer");
-        int afterNo = getTable("playerTable").getRowCount();
+        String afterNo = getTable("playerTable").getRowCount() + " player, " + getLabel("status");
         prompts.confirmAnswer = true;
         click("deletePlayer");
         runner.check("G07", "Cancel and confirm a deletion", "Delete Ada: answer No, then Yes",
-                "1 player after No, 0 after Yes",
-                afterNo + " player after No, " + getTable("playerTable").getRowCount() + " after Yes");
+                "No: 1 player, Nothing was deleted. / Yes: 0 players, Ada deleted.",
+                "No: " + afterNo + " / Yes: " + getTable("playerTable").getRowCount() + " players, "
+                        + getLabel("status"));
     }
 
     private void testSortedTable() throws IOException {

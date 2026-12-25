@@ -42,6 +42,8 @@ class HistoryPanel extends SessionPanel {
             if (getFrame().getPrompts().confirm("Delete round " + round.getId() + " from the history?")) {
                 getSession().deleteRound(round.getId());
                 getFrame().showSuccess("Round " + round.getId() + " deleted.");
+            } else {
+                getFrame().showStatus("Nothing was deleted.");
             }
         }
     }

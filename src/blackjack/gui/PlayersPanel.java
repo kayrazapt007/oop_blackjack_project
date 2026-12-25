@@ -79,10 +79,14 @@ class PlayersPanel extends SessionPanel {
             if (getFrame().getPrompts().confirm("Delete all recorded rounds of " + player.getName() + "?")) {
                 getSession().clearHistory(player.getId());
                 getFrame().showSuccess("History of " + player.getName() + " cleared.");
+            } else {
+                getFrame().showStatus("Nothing was deleted.");
             }
         } else if (getFrame().getPrompts().confirm("Delete the player " + player.getName() + "?")) {
             getSession().deletePlayer(player.getId());
             getFrame().showSuccess(player.getName() + " deleted.");
+        } else {
+            getFrame().showStatus("Nothing was deleted.");
         }
     }
 

@@ -132,6 +132,11 @@ public class MainFrame extends JFrame {
         refreshAll();
     }
 
+    /** Shows a message when nothing has changed, for example after a canceled deletion. */
+    void showStatus(String message) {
+        status.setText(message);
+    }
+
     void showError(String message) {
         status.setText(message);
         prompts.showError(message);

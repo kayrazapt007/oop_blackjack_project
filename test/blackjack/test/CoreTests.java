@@ -58,6 +58,7 @@ class CoreTests {
         testPractice();
         testHitSoft17();
         testPolicyChangesRound();
+        testLongestName();
     }
 
     // ----- hands, rules and deck -----
@@ -308,6 +309,19 @@ class CoreTests {
                 "A player named \"Ada\" already exists. Please enter a player name. "
                         + "The name can have at most 20 characters. 1 player",
                 text.toString() + session.getPlayers().size() + " player");
+    }
+
+    private void testLongestName() {
+        GameSession session = session("10S 10H 9S 8H");
+        String actual;
+        try {
+            session.addPlayer("abcdefghijklmnopqrst");
+            actual = "accepted";
+        } catch (GameRuleException e) {
+            actual = e.getMessage();
+        }
+        runner.check("C23", "Longest player name", "A name with exactly 20 letters", "accepted, 2 players",
+                actual + ", " + session.getPlayers().size() + " players");
     }
 
     private void testDeletePlayer() {

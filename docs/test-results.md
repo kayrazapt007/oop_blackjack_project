@@ -26,6 +26,7 @@ Java 25.0.4, Windows 11
 | C20 | Best moves and bust chance in the practice mode | 11 against 6; 11 against K; 12 against K; 16 against 6; next card on 16 (29 of 49 cards bust) | Double Double Hit Stand 59% | Double Double Hit Stand 59% | PASS |
 | C21 | HitSoft17Policy | Hit on 16, soft 17, hard 17? | true true false | true true false | PASS |
 | C22 | The dealer policy changes a round | Same cards: 10 8 against A 6, next card 4 | S17: Win, net 50, balance 1050; H17: Lose, net -50, balance 950;  | S17: Win, net 50, balance 1050; H17: Lose, net -50, balance 950;  | PASS |
+| C23 | Longest player name | A name with exactly 20 letters | accepted, 2 players | accepted, 2 players | PASS |
 | F01 | Save and reload | Two players, one named Şule \| \p "Ç", and two rounds | same content: true, Şule \| \p "Ç", 2 rounds | same content: true, Şule \| \p "Ç", 2 rounds | PASS |
 | F02 | Continue a saved round | 8 8 split, first hand finished; save, reload, stand in both | Win / Lose, net 0, balance 1000; Win / Lose, net 0, balance 1000 | Win / Lose, net 0, balance 1000; Win / Lose, net 0, balance 1000 | PASS |
 | F03 | Missing file | Load a file that does not exist | rejected | rejected | PASS |
@@ -37,7 +38,7 @@ Java 25.0.4, Windows 11
 | G04 | Play a round with the buttons | Bet 50; 10 9 against 10 8: Deal, Stand | Your turn: 19, bet 50 / Round over: Ada +50 points / 1050 points / history: R0001 Win | Your turn: 19, bet 50 / Round over: Ada +50 points / 1050 points / history: R0001 Win | PASS |
 | G05 | Only legal moves are enabled | Before Deal; pair 8 8; after Hit | deal / hit stand double split / hit stand | deal / hit stand double split / hit stand | PASS |
 | G06 | Actions without a selection | Delete player, delete round | Please select a player in the table first. / Please select a round in the table first. | Please select a player in the table first. / Please select a round in the table first. | PASS |
-| G07 | Cancel and confirm a deletion | Delete Ada: answer No, then Yes | 1 player after No, 0 after Yes | 1 player after No, 0 after Yes | PASS |
+| G07 | Cancel and confirm a deletion | Delete Ada: answer No, then Yes | No: 1 player, Nothing was deleted. / Yes: 0 players, Ada deleted. | No: 1 player, Nothing was deleted. / Yes: 0 players, Ada deleted. | PASS |
 | G08 | Delete in a sorted table | Rounds +50, -50, +50; sort by net, delete the first row | first row R0002, left R0001 R0003 | first row R0002, left R0001 R0003 | PASS |
 | G09 | Close with unsaved changes | Close the window: Cancel, then Save | Cancel: open true, file false / Save: open false, file true | Cancel: open true, file false / Save: open false, file true | PASS |
 | G10 | Open a malformed file | Ada is in the session; open a text file | Could not open bad.bjsave. This is not a supported Blackjack save file. / still Ada | Could not open bad.bjsave. This is not a supported Blackjack save file. / still Ada | PASS |
@@ -45,4 +46,4 @@ Java 25.0.4, Windows 11
 | G12 | Smallest window | Resize the window to its minimum size | all buttons can be reached | all buttons can be reached | PASS |
 | G13 | Practice with a background calculation | 11 against 6: answer Stand and wait | Not the best move. Better: Double. / chances shown: true | Not the best move. Better: Double. / chances shown: true | PASS |
 
-40 of 40 tests passed.
+41 of 41 tests passed.

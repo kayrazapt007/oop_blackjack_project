@@ -1,0 +1,85 @@
+diff -ruN before/src/blackjack/logic/RuleCatalog.java after/src/blackjack/logic/RuleCatalog.java
+--- before/src/blackjack/logic/RuleCatalog.java
++++ after/src/blackjack/logic/RuleCatalog.java
+@@ -3,11 +3,13 @@
+ import java.util.List;
+ 
+ import blackjack.model.DealerPolicy;
++import blackjack.model.HitSoft17Policy;
+ import blackjack.model.StandOnSoft17Policy;
+ 
+ /** The dealer policies that can be selected in the settings and stored in a save file. */
+ public final class RuleCatalog {
+-    private static final List<DealerPolicy> DEALER_POLICIES = List.of(new StandOnSoft17Policy());
++    private static final List<DealerPolicy> DEALER_POLICIES =
++            List.of(new StandOnSoft17Policy(), new HitSoft17Policy());
+ 
+     private RuleCatalog() {
+     }
+diff -ruN before/src/blackjack/model/HitSoft17Policy.java after/src/blackjack/model/HitSoft17Policy.java
+--- before/src/blackjack/model/HitSoft17Policy.java
++++ after/src/blackjack/model/HitSoft17Policy.java
+@@ -0,0 +1,19 @@
++package blackjack.model;
++
++/** Like the standard policy, but the dealer also draws on a soft 17. */
++public class HitSoft17Policy implements DealerPolicy {
++    @Override
++    public String getId() {
++        return "H17";
++    }
++
++    @Override
++    public String getDescription() {
++        return "Dealer hits soft 17";
++    }
++
++    @Override
++    public boolean shouldHit(HandValue value) {
++        return value.getTotal() < 17 || (value.getTotal() == 17 && value.isSoft());
++    }
++}
+diff -ruN before/test/blackjack/test/CoreTests.java after/test/blackjack/test/CoreTests.java
+--- before/test/blackjack/test/CoreTests.java
++++ after/test/blackjack/test/CoreTests.java
+@@ -23,6 +23,7 @@
+ import blackjack.model.HandValue;
+ import blackjack.model.HandValueRule;
+ import blackjack.model.HardTotalRule;
++import blackjack.model.HitSoft17Policy;
+ import blackjack.model.PlayerHand;
+ import blackjack.model.StandOnSoft17Policy;
+ 
+@@ -55,6 +56,8 @@
+         testPlayerNames();
+         testDeletePlayer();
+         testPractice();
++        testHitSoft17();
++        testPolicyChangesRound();
+     }
+ 
+     // ----- hands, rules and deck -----
+@@ -96,6 +99,23 @@
+                 describePolicy(new StandOnSoft17Policy()));
+     }
+ 
++    private void testHitSoft17() {
++        runner.check("C21", "HitSoft17Policy", "Hit on 16, soft 17, hard 17?", "true true false",
++                describePolicy(new HitSoft17Policy()));
++    }
++
++    private void testPolicyChangesRound() {
++        StringBuilder text = new StringBuilder();
++        for (DealerPolicy policy : RuleCatalog.getDealerPolicies()) {
++            GameSession session = session(policy, "10S AH 8S 6H 4D");
++            session.deal(50);
++            session.stand();
++            text.append(policy.getId()).append(": ").append(lastRound(session)).append("; ");
++        }
++        runner.check("C22", "The dealer policy changes a round", "Same cards: 10 8 against A 6, next card 4",
++                "S17: Win, net 50, balance 1050; H17: Lose, net -50, balance 950; ", text.toString());
++    }
++
+     private String describePolicy(DealerPolicy policy) {
+         return policy.shouldHit(new HandValue(16, false)) + " " + policy.shouldHit(new HandValue(17, true)) + " "
+                 + policy.shouldHit(new HandValue(17, false));

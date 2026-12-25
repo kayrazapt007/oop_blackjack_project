@@ -1,0 +1,40 @@
+Created dist/Blackjack.jar
+PASS C01 Flexible ace values
+PASS C02 Both HandValueRule implementations
+PASS C03 Overridden methods of both Hand subclasses
+PASS C04 StandOnSoft17Policy
+PASS C05 Encapsulated card list
+PASS C06 Deck contents
+PASS C07 Normal win
+PASS C08 Blackjack pays 3:2 and ends the round
+PASS C09 Equal totals
+PASS C10 Bust
+PASS C11 Double
+PASS C12 Double without enough points
+PASS C13 Split
+PASS C14 Split limits
+PASS C15 Invalid bets
+PASS C16 Invalid order of actions
+PASS C17 Many random rounds
+PASS C18 Player names
+PASS C19 Players with rounds are protected
+PASS C20 Best moves and bust chance in the practice mode
+PASS F01 Save and reload
+PASS F02 Continue a saved round
+PASS F03 Missing file
+PASS F04 Malformed files
+PASS F05 Failed save
+PASS G01 First start
+PASS G02 Add players in the form
+PASS G03 Invalid bets in the text field
+PASS G04 Play a round with the buttons
+PASS G05 Only legal moves are enabled
+PASS G06 Actions without a selection
+PASS G07 Cancel and confirm a deletion
+PASS G08 Delete in a sorted table
+PASS G09 Close with unsaved changes
+PASS G10 Open a malformed file
+PASS G11 Change the dealer policy
+PASS G12 Smallest window
+PASS G13 Practice with a background calculation
+38 of 38 tests passed.

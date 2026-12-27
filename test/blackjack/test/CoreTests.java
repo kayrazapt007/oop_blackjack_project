@@ -59,6 +59,8 @@ class CoreTests {
         testHitSoft17();
         testPolicyChangesRound();
         testLongestName();
+        testClearEmptyHistory();
+        testChangePlayerDuringRound();
     }
 
     // ----- hands, rules and deck -----
@@ -340,6 +342,35 @@ class CoreTests {
         runner.check("C19", "Players with rounds are protected", "Delete Ada; clear the history; delete again",
                 "Ada has recorded rounds. Clear the history of this player first. Then 0 players",
                 first + " Then " + session.getPlayers().size() + " players");
+    }
+
+    private void testClearEmptyHistory() {
+        GameSession session = session("10S 10H 9S 8H");
+        String actual;
+        try {
+            session.clearHistory("P001");
+            actual = "cleared";
+        } catch (GameRuleException e) {
+            actual = e.getMessage();
+        }
+        runner.check("C24", "Clear an empty history", "Clear the history of Ada, who has no rounds",
+                "Ada has no recorded rounds.", actual);
+    }
+
+    private void testChangePlayerDuringRound() {
+        GameSession session = session("10S 10H 5S 8H");
+        session.addPlayer("Ece");
+        session.deal(50);
+        String actual;
+        try {
+            session.selectPlayer("P002");
+            actual = "changed";
+        } catch (GameRuleException e) {
+            actual = e.getMessage();
+        }
+        runner.check("C25", "Change the player during a round", "Ada plays a round; select Ece",
+                "Finish the current round before changing the player. Current player: Ada",
+                actual + " Current player: " + session.getCurrentPlayer().getName());
     }
 
     private void testPractice() {

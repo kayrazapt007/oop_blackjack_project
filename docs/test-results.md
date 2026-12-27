@@ -1,6 +1,6 @@
 # Test results
 
-Java 25.0.4, Windows 11
+Java 17.0.21.1, Mac OS X
 
 | ID | Test | Setup and input | Expected result | Actual result | Status |
 |---|---|---|---|---|---|
@@ -27,6 +27,8 @@ Java 25.0.4, Windows 11
 | C21 | HitSoft17Policy | Hit on 16, soft 17, hard 17? | true true false | true true false | PASS |
 | C22 | The dealer policy changes a round | Same cards: 10 8 against A 6, next card 4 | S17: Win, net 50, balance 1050; H17: Lose, net -50, balance 950;  | S17: Win, net 50, balance 1050; H17: Lose, net -50, balance 950;  | PASS |
 | C23 | Longest player name | A name with exactly 20 letters | accepted, 2 players | accepted, 2 players | PASS |
+| C24 | Clear an empty history | Clear the history of Ada, who has no rounds | Ada has no recorded rounds. | Ada has no recorded rounds. | PASS |
+| C25 | Change the player during a round | Ada plays a round; select Ece | Finish the current round before changing the player. Current player: Ada | Finish the current round before changing the player. Current player: Ada | PASS |
 | F01 | Save and reload | Two players, one named Şule \| \p "Ç", and two rounds | same content: true, Şule \| \p "Ç", 2 rounds | same content: true, Şule \| \p "Ç", 2 rounds | PASS |
 | F02 | Continue a saved round | 8 8 split, first hand finished; save, reload, stand in both | Win / Lose, net 0, balance 1000; Win / Lose, net 0, balance 1000 | Win / Lose, net 0, balance 1000; Win / Lose, net 0, balance 1000 | PASS |
 | F03 | Missing file | Load a file that does not exist | rejected | rejected | PASS |
@@ -46,4 +48,4 @@ Java 25.0.4, Windows 11
 | G12 | Smallest window | Resize the window to its minimum size | all buttons can be reached | all buttons can be reached | PASS |
 | G13 | Practice with a background calculation | 11 against 6: answer Stand and wait | Not the best move. Better: Double. / chances shown: true | Not the best move. Better: Double. / chances shown: true | PASS |
 
-41 of 41 tests passed.
+43 of 43 tests passed.

@@ -204,13 +204,17 @@ public class GameSession {
     }
 
     public void clearHistory(String playerId) {
-        findPlayer(playerId);
+        PlayerProfile player = findPlayer(playerId);
+        int roundsBefore = rounds.size();
         Iterator<RoundRecord> iterator = rounds.iterator();
         while (iterator.hasNext()) {
             if (iterator.next().getPlayerId().equals(playerId)) {
                 iterator.remove();
                 modified = true;
             }
+        }
+        if (rounds.size() == roundsBefore) {
+            throw new GameRuleException(player.getName() + " has no recorded rounds.");
         }
     }
 

@@ -13,7 +13,8 @@ A Java Swing application for one player at a time against an automatic dealer. I
 
 ## Requirements
 
-- JDK 17 or newer. The final version was tested with JDK 25.0.4 and JDK 21.0.12 on Windows 11.
+- JDK 17 or newer. The final version was tested with JDK 25.0.4 and JDK 21.0.12 on Windows 11, and with
+  Java 17.0.21.1 on macOS.
 - No external libraries. The tests use the small runner in `test/`, not JUnit.
 
 ## Build and run

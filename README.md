@@ -7,7 +7,7 @@ CS2001 Object-Oriented Programming, term project
 | Selected project | **87 – Blackjack Virtual Points** |
 | Kayra Zaptiyeoğlu | 250201022, assigned number 87 |
 | Ahmet Taha Berberoğlu | 230201002, assigned number 87 |
-| Group | GXX (replace with the group number) |
+| Group | G87 |
 
 A Java Swing application for one player at a time against an automatic dealer. It uses virtual points only.
 
